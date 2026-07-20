@@ -42,7 +42,7 @@ extension InlineAttachmentTextView {
         cachedContentHeight = nil
         invalidateIntrinsicContentSize()
 
-        #if canImport(AppKit)
+        #if os(macOS)
         needsLayout = true
         setNeedsDisplay(bounds)
         #elseif canImport(UIKit)

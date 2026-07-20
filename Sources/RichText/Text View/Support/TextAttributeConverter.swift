@@ -8,7 +8,7 @@
 import CoreText
 import SwiftUI
 
-#if canImport(AppKit)
+#if os(macOS)
 typealias ViewRepresentable = NSViewRepresentable
 typealias RepresentableContext = NSViewRepresentableContext
 typealias PlatformColor = NSColor
@@ -126,7 +126,7 @@ enum TextAttributeConverter {
             
             var attributes = AttributeContainer()
             if intent.contains(.strikethrough) {
-                #if canImport(AppKit)
+                #if os(macOS)
                 attributes.appKit.strikethroughStyle = .single
                 #elseif canImport(UIKit)
                 attributes.uiKit.strikethroughStyle = .single
@@ -151,7 +151,7 @@ enum TextAttributeConverter {
         _ textView: PlatformTextView,
         configuration: TextViewRenderConfiguration
     ) {
-        #if canImport(AppKit)
+        #if os(macOS)
         textView.baseWritingDirection = NSWritingDirection(configuration.layoutDirection)
         textView.alignment = NSTextAlignment(
             configuration.multilineTextAlignment,

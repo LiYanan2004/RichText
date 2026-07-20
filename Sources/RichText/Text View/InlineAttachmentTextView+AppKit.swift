@@ -5,7 +5,7 @@
 //  Created by Yanan Li on 2026/6/20.
 //
 
-#if canImport(AppKit)
+#if os(macOS)
 
 import AppKit
 
