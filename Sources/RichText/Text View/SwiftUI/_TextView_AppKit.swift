@@ -5,7 +5,7 @@
 //  Created by Yanan Li on 2025/8/24.
 //
 
-#if canImport(AppKit)
+#if os(macOS)
 import SwiftUI
 
 struct _TextView_AppKit: NSViewRepresentable {

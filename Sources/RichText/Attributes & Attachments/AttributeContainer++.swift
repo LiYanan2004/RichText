@@ -13,7 +13,7 @@ extension AttributeContainer {
         mergePolicy: AttributedString.AttributeMergePolicy = .keepNew,
         perform transform: (NSMutableParagraphStyle) -> Void
     ) {
-        #if canImport(AppKit)
+        #if os(macOS)
         let paragraphStyle = self[keyPath: \.appKit.paragraphStyle] ?? .init()
         #elseif canImport(UIKit)
         let paragraphStyle = self[keyPath: \.uiKit.paragraphStyle] ?? .init()

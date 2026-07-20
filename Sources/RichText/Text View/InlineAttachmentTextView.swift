@@ -159,7 +159,7 @@ fileprivate extension NSMutableAttributedString {
             options: []
         ) { attrs, range, _ in
             if attrs[.foregroundColor] == nil {
-                #if canImport(AppKit)
+                #if os(macOS)
                 addAttribute(.foregroundColor, value: NSColor.labelColor, range: range)
                 #elseif canImport(UIKit)
                 addAttribute(.foregroundColor, value: UIColor.label, range: range)
@@ -170,7 +170,7 @@ fileprivate extension NSMutableAttributedString {
     
     func _fixFont(_ font: PlatformFont?, in range: NSRange) {
         let font: PlatformFont = font ?? {
-            #if canImport(AppKit)
+            #if os(macOS)
             return NSFont.systemFont(ofSize: NSFont.systemFontSize)
             #elseif canImport(UIKit)
             return UIFont.preferredFont(forTextStyle: .body)

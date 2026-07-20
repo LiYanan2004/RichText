@@ -74,7 +74,7 @@ public struct TextView: View {
     }
     
     public var body: some View {
-        #if canImport(AppKit)
+        #if os(macOS)
         _TextView_AppKit(content: content)
         #elseif canImport(UIKit)
         _TextView_UIKit(content: content)

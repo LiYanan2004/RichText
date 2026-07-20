@@ -9,7 +9,7 @@ import Foundation
 
 extension AttributeScopes {
     struct RichTextAttributes : AttributeScope {
-        #if canImport(AppKit)
+        #if os(macOS)
         let appKit: AttributeScopes.AppKitAttributes
         #else
         let uiKit: AttributeScopes.UIKitAttributes

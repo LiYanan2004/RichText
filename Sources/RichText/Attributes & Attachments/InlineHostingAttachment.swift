@@ -17,7 +17,7 @@ final public class InlineHostingAttachment: NSTextAttachment {
     var rootView: AnyView
     var sizing: HostedAttachmentSizing
     
-    #if canImport(AppKit)
+    #if os(macOS)
     private var hostingController: NSHostingController<AnyView>?
     #endif
     
@@ -167,7 +167,7 @@ final public class InlineHostingAttachment: NSTextAttachment {
     
     @MainActor
     lazy var hostingView: PlatformView = {
-        #if canImport(AppKit)
+        #if os(macOS)
         let hostingController = NSHostingController(rootView: hostingRootView)
         hostingController.sizingOptions = .intrinsicContentSize
         self.hostingController = hostingController
@@ -190,7 +190,7 @@ final public class InlineHostingAttachment: NSTextAttachment {
         self.replacement = attachment.replacement
         self.sizing = attachment.sizing
 
-        #if canImport(AppKit)
+        #if os(macOS)
         hostingController?.rootView = hostingRootView
         #elseif canImport(UIKit)
         hostingController?.rootView = hostingRootView
