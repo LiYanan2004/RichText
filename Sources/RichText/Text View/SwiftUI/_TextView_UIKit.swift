@@ -56,7 +56,7 @@ struct _TextView_UIKit: UIViewRepresentable {
         uiView: InlineAttachmentTextView,
         context: Context
     ) -> CGSize? {
-        uiView.sizeThatFits(
+        let fitted = uiView.sizeThatFits(
             proposal.replacingUnspecifiedDimensions(
                 by: CGSize(
                     width: UIView.noIntrinsicMetric,
@@ -64,6 +64,12 @@ struct _TextView_UIKit: UIViewRepresentable {
                 )
             )
         )
+        // Honor a concrete width proposal: returning the snug width collapses
+        // short-lined content (lists) into a narrow column inside wide rows.
+        if let width = proposal.width, width > 0 {
+            return CGSize(width: width, height: fitted.height)
+        }
+        return fitted
     }
     
     final class Coordinator: NSObject, UITextViewDelegate, UITextDragDelegate {
